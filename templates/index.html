@@ -1,41 +1,167 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Discover your next favourite movie instantly with our intelligent, cinematic Movie Recommendation System.">
     <title>Movie Recommendation System</title>
+
+    <!-- Link to Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
 
-<h1>Movie Recommendation System</h1>
+    <!-- Ambient Theatre Curtains (Velvet Fabric Styling) -->
+    <div class="curtain-left" id="left-theatre-curtain"></div>
+    <div class="curtain-right" id="right-theatre-curtain"></div>
+    <div class="curtain-top" id="top-valance-curtain"></div>
 
-<form action="/recommend" method="POST">
+    <!-- Glowing Projector Light Beam -->
+    <div class="projector-beam" id="projector-haze-glow"></div>
 
-    <input
-        type="text"
-        name="movie"
-        placeholder="Enter Movie Name"
-        required>
+    <!-- Floating Haze Dust Particles -->
+    <div class="dust-container" id="projector-dust">
+        <div class="dust-particle"></div>
+        <div class="dust-particle"></div>
+        <div class="dust-particle"></div>
+        <div class="dust-particle"></div>
+        <div class="dust-particle"></div>
+        <div class="dust-particle"></div>
+        <div class="dust-particle"></div>
+        <div class="dust-particle"></div>
+        <div class="dust-particle"></div>
+        <div class="dust-particle"></div>
+    </div>
 
-    <br><br>
+    <!-- Main Content Wrapper -->
+    <div class="app-container">
 
-    <input type="submit" value="Recommend">
+        <!-- Logo / Branding / Header -->
+        <header class="hero-section">
+            <h1 class="branding-title">🎬 Movie Recommendation System</h1>
+            <p class="branding-subtitle">Discover your next favourite movie instantly.</p>
 
-</form>
+            <!-- Search Area -->
+            <div class="search-form-wrapper">
+                <form class="search-container" id="search-form" action="/recommend" method="POST">
 
-{% if recommendations %}
+                    <!-- Search Icon SVG -->
+                    <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none"
+                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
 
-<h2>Recommendations for "{{ movie }}"</h2>
+                    <!-- Input Movie Name -->
+                    <input type="text" name="movie" id="movie-input" class="search-input"
+                        placeholder="Enter a movie name..." required autocomplete="off"
+                        value="{{ movie if movie else '' }}">
 
-<ul>
+                    <!-- Recommend Submit Button -->
+                    <button type="submit" id="recommend-btn" class="recommend-btn">
+                        <span>Recommend</span>
+                        <!-- Right arrow chevron -->
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
 
-{% for movie in recommendations %}
+                </form>
+            </div>
+        </header>
 
-<li>{{ movie }}</li>
+        <!-- Decorative Separation Film Reels -->
+        <div class="cinematic-reel-decor">
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <circle cx="12" cy="12" r="3"></circle>
+                <circle cx="12" cy="6" r="1.5"></circle>
+                <circle cx="12" cy="18" r="1.5"></circle>
+                <circle cx="6" cy="12" r="1.5"></circle>
+                <circle cx="18" cy="12" r="1.5"></circle>
+            </svg>
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <circle cx="12" cy="12" r="3"></circle>
+                <circle cx="12" cy="6" r="1.5"></circle>
+                <circle cx="12" cy="18" r="1.5"></circle>
+                <circle cx="6" cy="12" r="1.5"></circle>
+                <circle cx="18" cy="12" r="1.5"></circle>
+            </svg>
+        </div>
 
-{% endfor %}
+        <!-- Movie Recommendations Display -->
+        {% if recommendations %}
+        <section class="recommendations-section" id="results-section">
 
-</ul>
+            {% if recommendations[0] == "Movie not found!" %}
+            <!-- Styled Error Fallback Card -->
+            <div class="error-fallback-card" id="not-found-card">
+                <span class="error-fallback-icon">❌</span>
+                <h3>Movie Not Found</h3>
+                <p>We couldn't find this movie.<br>Please check the spelling and try again.</p>
+                <a href="/" class="search-again-btn" id="search-again-btn">Search Again</a>
+            </div>
+            {% else %}
+            <!-- Recommended Movie Results -->
+            <h2 class="results-header" id="results-header-title">
+                <span>Recommendations for:</span>
+                <span class="searched-query">"{{ movie }}"</span>
+            </h2>
 
-{% endif %}
+            <div class="movies-grid" id="recommendations-grid">
+                {% for movie in recommendations %}
+                <div class="movie-card" style="animation-delay: {{ loop.index * 0.12 }}s;">
+                    <div class="movie-card-header">
+                        <!-- Clapperboard Accent Icon -->
+                        <svg class="card-movie-icon" viewBox="0 0 24 24" width="22" height="22" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+                            <path d="M2 7l4-4M22 7l-4-4M10 7L6 3M16 7l-4-4"></path>
+                        </svg>
+                    </div>
+
+                    <!-- Display Only Movie Title -->
+                    <h3 class="movie-card-title">{{ movie }}</h3>
+
+                    <div class="movie-card-decor"></div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+        </section>
+        {% endif %}
+
+    </div>
+
+    <!-- Cinematic Footer -->
+    <footer>
+        <p class="footer-quote">Cinema is the art of making us forget ourselves.</p>
+
+        <!-- Red Accent Divider Line -->
+        <div class="footer-decor-divider" id="footer-separator">
+            <!-- Film Reel SVG -->
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <circle cx="12" cy="12" r="3"></circle>
+                <circle cx="12" cy="6" r="1.5"></circle>
+                <circle cx="12" cy="18" r="1.5"></circle>
+                <circle cx="6" cy="12" r="1.5"></circle>
+                <circle cx="18" cy="12" r="1.5"></circle>
+            </svg>
+        </div>
+
+        <p class="footer-copyright">&copy; 2026 CineMatch. Built for cinema lovers.</p>
+    </footer>
 
 </body>
+
 </html>

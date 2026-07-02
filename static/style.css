@@ -1,0 +1,721 @@
+/* 
+ ==================================================
+   CINEMATCH - PREMIUM MOVIE RECOMMENDATION SYSTEM
+   Design System & Theatre Ambient Interface
+ ==================================================
+*/
+
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+/* Design Tokens & Theme Variables */
+:root {
+    --bg-main: #050505;
+    --bg-dark-1: #090909;
+    --bg-dark-2: #121212;
+    --bg-dark-3: #1a1a1a;
+    
+    --color-red: #E50914;
+    --color-red-dim: #90000a;
+    --color-red-dark: #500005;
+    --color-red-glow: rgba(229, 9, 20, 0.45);
+    
+    --color-gold: #F5C542;
+    --color-gold-glow: rgba(245, 197, 66, 0.25);
+    
+    --color-white: #FFFFFF;
+    --color-grey-light: #F3F4F6;
+    --color-grey-muted: #A3A3A3;
+    
+    --font-heading: 'Bebas Neue', sans-serif;
+    --font-accent: 'Montserrat', sans-serif;
+    --font-body: 'Poppins', sans-serif;
+    
+    --glass-bg: rgba(18, 18, 18, 0.65);
+    --glass-border: rgba(255, 255, 255, 0.05);
+    --gold-border: rgba(245, 197, 66, 0.2);
+    --red-border: rgba(229, 9, 20, 0.25);
+    
+    --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Global Resets */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-main);
+    background-image: 
+        radial-gradient(circle at 50% 15%, rgba(229, 9, 20, 0.08) 0%, transparent 60%),
+        radial-gradient(circle at 50% 80%, rgba(245, 197, 66, 0.02) 0%, transparent 65%);
+    color: var(--color-grey-light);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    position: relative;
+    line-height: 1.6;
+}
+
+/* Scrollbar Styles */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--bg-dark-3);
+    border: 1px solid var(--bg-main);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-red);
+}
+
+/* Main Container */
+.app-container {
+    max-width: 1000px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 40px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+    position: relative;
+}
+
+/* ==================================================
+   THEATRE CURTAINS & DIMMED LIGHTS
+   ================================================== */
+
+/* Left Curtain */
+.curtain-left {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 6vw;
+    z-index: 100;
+    pointer-events: none;
+    background: 
+        linear-gradient(to right, rgba(0,0,0,0.5), transparent),
+        repeating-linear-gradient(
+            to right,
+            var(--color-red-dark) 0px,
+            var(--color-red-dim) 15px,
+            var(--color-red) 30px,
+            var(--color-red-dim) 45px,
+            var(--color-red-dark) 60px
+        );
+    border-right: 2px solid rgba(245, 197, 66, 0.35);
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.85);
+    display: block;
+}
+
+/* Right Curtain */
+.curtain-right {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 6vw;
+    z-index: 100;
+    pointer-events: none;
+    background: 
+        linear-gradient(to left, rgba(0,0,0,0.5), transparent),
+        repeating-linear-gradient(
+            to left,
+            var(--color-red-dark) 0px,
+            var(--color-red-dim) 15px,
+            var(--color-red) 30px,
+            var(--color-red-dim) 45px,
+            var(--color-red-dark) 60px
+        );
+    border-left: 2px solid rgba(245, 197, 66, 0.35);
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.85);
+    display: block;
+}
+
+/* Top Swag Curtain Valance */
+.curtain-top {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50px;
+    background: 
+        linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.4)),
+        repeating-linear-gradient(
+            to right,
+            var(--color-red-dark) 0px,
+            var(--color-red-dim) 20px,
+            var(--color-red-dark) 40px
+        );
+    border-bottom: 2.5px solid rgba(245, 197, 66, 0.4);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.75);
+    z-index: 101;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    pointer-events: none;
+}
+
+/* Projector Beam Light */
+.projector-beam {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120%;
+    height: 100%;
+    background: radial-gradient(ellipse at top, rgba(255, 255, 255, 0.05) 0%, rgba(229, 9, 20, 0.02) 30%, transparent 60%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Floating Dust Particles */
+.dust-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.dust-particle {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.28);
+    border-radius: 50%;
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.3);
+    animation: floatParticles infinite linear;
+}
+
+@keyframes floatParticles {
+    0% {
+        transform: translateY(105vh) translateX(0) scale(0.7);
+        opacity: 0;
+    }
+    12% {
+        opacity: 0.55;
+    }
+    88% {
+        opacity: 0.55;
+    }
+    100% {
+        transform: translateY(-5vh) translateX(60px) scale(1.1);
+        opacity: 0;
+    }
+}
+
+.dust-particle:nth-child(1) { left: 10%; width: 4px; height: 4px; animation-duration: 20s; animation-delay: 0s; }
+.dust-particle:nth-child(2) { left: 25%; width: 5px; height: 5px; animation-duration: 24s; animation-delay: 3s; }
+.dust-particle:nth-child(3) { left: 40%; width: 3px; height: 3px; animation-duration: 18s; animation-delay: 1s; }
+.dust-particle:nth-child(4) { left: 55%; width: 6px; height: 6px; animation-duration: 28s; animation-delay: 5s; }
+.dust-particle:nth-child(5) { left: 70%; width: 4px; height: 4px; animation-duration: 22s; animation-delay: 2s; }
+.dust-particle:nth-child(6) { left: 85%; width: 5px; height: 5px; animation-duration: 26s; animation-delay: 6s; }
+.dust-particle:nth-child(7) { left: 18%; width: 3px; height: 3px; animation-duration: 19s; animation-delay: 8s; }
+.dust-particle:nth-child(8) { left: 50%; width: 5px; height: 5px; animation-duration: 25s; animation-delay: 4s; }
+.dust-particle:nth-child(9) { left: 63%; width: 4px; height: 4px; animation-duration: 21s; animation-delay: 9s; }
+.dust-particle:nth-child(10) { left: 80%; width: 6px; height: 6px; animation-duration: 30s; animation-delay: 11s; }
+
+/* Decorative Film Reels Accent */
+.cinematic-reel-decor {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    opacity: 0.12;
+    pointer-events: none;
+}
+
+.cinematic-reel-decor svg {
+    color: var(--color-white);
+}
+
+/* ==================================================
+   LANDING / HERO SECTION
+   ================================================== */
+.hero-section {
+    text-align: center;
+    padding: 70px 0 40px 0;
+    position: relative;
+    z-index: 10;
+}
+
+.branding-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.8rem, 6.5vw, 5.2rem);
+    font-weight: normal;
+    color: var(--color-white);
+    letter-spacing: 2px;
+    line-height: 1.1;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    text-shadow: 
+        0 2px 8px rgba(0, 0, 0, 0.9),
+        0 0 25px rgba(229, 9, 20, 0.25);
+    animation: fadeSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.branding-subtitle {
+    font-family: var(--font-accent);
+    font-size: clamp(0.95rem, 2vw, 1.25rem);
+    color: var(--color-grey-muted);
+    font-weight: 300;
+    max-width: 600px;
+    margin: 0 auto 40px auto;
+    letter-spacing: 0.5px;
+    animation: fadeSlideUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeSlideUp {
+    0% {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==================================================
+   SLEEK MODERN SEARCH BAR (Netflix / Letterboxd style)
+   ================================================== */
+.search-form-wrapper {
+    max-width: 620px;
+    margin: 0 auto;
+    width: 100%;
+    animation: fadeSlideUp 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    background: var(--glass-bg);
+    border: 1.5px solid var(--glass-border);
+    border-radius: 14px;
+    padding: 8px 10px 8px 20px;
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.65),
+        0 0 15px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: var(--transition-smooth);
+}
+
+.search-container:focus-within {
+    border-color: var(--color-gold);
+    box-shadow: 
+        0 10px 35px rgba(0, 0, 0, 0.8),
+        0 0 25px rgba(245, 197, 66, 0.18),
+        0 0 15px var(--color-red-glow);
+    transform: translateY(-2px);
+}
+
+/* Search bar elements */
+.search-icon {
+    color: var(--color-grey-muted);
+    margin-right: 14px;
+    flex-shrink: 0;
+    transition: var(--transition-smooth);
+}
+
+.search-container:focus-within .search-icon {
+    color: var(--color-gold);
+}
+
+.search-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--color-white);
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 400;
+    padding: 8px 0;
+}
+
+.search-input::placeholder {
+    color: var(--color-grey-muted);
+    opacity: 0.55;
+}
+
+/* Red Modern Recommend Button */
+.recommend-btn {
+    background: linear-gradient(135deg, var(--color-red) 0%, #aa050e 100%);
+    border: none;
+    outline: none;
+    color: var(--color-white);
+    font-family: var(--font-accent);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 12px 28px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(229, 9, 20, 0.25);
+    transition: var(--transition-smooth);
+}
+
+.recommend-btn:hover {
+    transform: scale(1.03);
+    box-shadow: 
+        0 6px 18px rgba(229, 9, 20, 0.4),
+        0 0 15px rgba(229, 9, 20, 0.2);
+}
+
+.recommend-btn:active {
+    transform: scale(0.98);
+}
+
+.recommend-btn svg {
+    transition: var(--transition-smooth);
+}
+
+.recommend-btn:hover svg {
+    transform: translateX(2px);
+}
+
+/* ==================================================
+   MOVIE RECOMMENDATIONS SECTION
+   ================================================== */
+.recommendations-section {
+    margin: 30px 0 70px 0;
+    z-index: 10;
+    position: relative;
+}
+
+/* Result Title Header */
+.results-header {
+    text-align: center;
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    letter-spacing: 1.5px;
+    margin-bottom: 40px;
+    color: var(--color-white);
+    font-weight: normal;
+    text-transform: uppercase;
+}
+
+.results-header span {
+    color: var(--color-grey-muted);
+}
+
+.results-header .searched-query {
+    color: var(--color-gold);
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-weight: 700;
+    letter-spacing: 0px;
+    text-transform: none;
+    text-shadow: 0 0 15px var(--color-gold-glow);
+    display: inline-block;
+    margin-left: 6px;
+}
+
+/* Sleek Movie Grid (IMDb / Letterboxd style) */
+.movies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    justify-content: center;
+}
+
+/* Modern Glassmorphic Movie Card */
+.movie-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 24px;
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: var(--transition-smooth);
+    opacity: 0;
+    transform: translateY(30px);
+    animation: cardEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    position: relative;
+    overflow: hidden;
+}
+
+@keyframes cardEntrance {
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Elegant Clapperboard Header Accent Inside Card */
+.movie-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.card-movie-icon {
+    color: var(--color-red-dim);
+    transition: var(--transition-smooth);
+}
+
+.movie-card:hover .card-movie-icon {
+    color: var(--color-gold);
+    transform: rotate(-6deg) scale(1.08);
+}
+
+/* Movie Title inside card */
+.movie-card-title {
+    font-family: var(--font-accent);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-white);
+    line-height: 1.4;
+    letter-spacing: 0.2px;
+    margin-bottom: auto;
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+/* Elegant footer border detailing */
+.movie-card-decor {
+    margin-top: 15px;
+    height: 1px;
+    background: linear-gradient(to right, var(--color-red-dim) 0%, transparent 80%);
+    width: 50px;
+    transition: var(--transition-smooth);
+}
+
+.movie-card:hover .movie-card-decor {
+    width: 100%;
+    background: linear-gradient(to right, var(--color-gold) 0%, transparent 100%);
+}
+
+/* Movie Card Hover Effect (Slight zoom + red glow) */
+.movie-card:hover {
+    transform: translateY(-6px) scale(1.03);
+    border-color: rgba(229, 9, 20, 0.3);
+    box-shadow: 
+        0 15px 35px rgba(0, 0, 0, 0.6),
+        0 0 25px var(--color-red-glow);
+}
+
+/* ==================================================
+   FALLBACK ERROR STATE (Movie Not Found)
+   ================================================== */
+.error-fallback-card {
+    background: var(--glass-bg);
+    border: 1px solid rgba(229, 9, 20, 0.2);
+    border-radius: 18px;
+    max-width: 480px;
+    margin: 30px auto;
+    padding: 35px 25px;
+    text-align: center;
+    box-shadow: 
+        0 12px 30px rgba(0, 0, 0, 0.65),
+        0 0 20px rgba(229, 9, 20, 0.15);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+    animation: fadeSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.error-fallback-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    display: inline-block;
+    animation: pulseError 2s infinite ease-in-out;
+}
+
+@keyframes pulseError {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(229, 9, 20, 0.2)); }
+    50% { transform: scale(1.08); filter: drop-shadow(0 0 10px rgba(229, 9, 20, 0.5)); }
+}
+
+.error-fallback-card h3 {
+    font-family: var(--font-accent);
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--color-white);
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+}
+
+.error-fallback-card p {
+    color: var(--color-grey-muted);
+    font-size: 0.92rem;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+/* Search Again Button */
+.search-again-btn {
+    display: inline-block;
+    background: transparent;
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    color: var(--color-white);
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-family: var(--font-accent);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: var(--transition-smooth);
+}
+
+.search-again-btn:hover {
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+    background: rgba(245, 197, 66, 0.05);
+    box-shadow: 0 0 10px rgba(245, 197, 66, 0.1);
+}
+
+/* ==================================================
+   FOOTER SECTION
+   ================================================== */
+footer {
+    background: linear-gradient(to top, #020202 0%, var(--bg-main) 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.02);
+    padding: 40px 0 35px 0;
+    margin-top: auto;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+.footer-quote {
+    font-family: var(--font-accent);
+    font-size: 0.95rem;
+    font-style: italic;
+    color: var(--color-grey-muted);
+    line-height: 1.6;
+    margin-bottom: 20px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 20px;
+}
+
+.footer-quote::before {
+    content: '“';
+    font-size: 1.8rem;
+    color: var(--color-gold);
+    line-height: 0;
+    vertical-align: -0.3em;
+    margin-right: 4px;
+}
+
+.footer-quote::after {
+    content: '”';
+    font-size: 1.8rem;
+    color: var(--color-gold);
+    line-height: 0;
+    vertical-align: -0.3em;
+    margin-left: 2px;
+}
+
+.footer-decor-divider {
+    color: var(--color-red-dim);
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.footer-decor-divider::before,
+.footer-decor-divider::after {
+    content: '';
+    width: 50px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(229, 9, 20, 0.25));
+}
+
+.footer-decor-divider::after {
+    background: linear-gradient(to left, transparent, rgba(229, 9, 20, 0.25));
+}
+
+.footer-copyright {
+    font-size: 0.8rem;
+    color: var(--color-grey-muted);
+    opacity: 0.55;
+    letter-spacing: 0.5px;
+}
+
+/* ==================================================
+   RESPONSIVE DESIGN (MEDIA QUERIES)
+   ================================================== */
+
+/* Adjust Curtains and padding for small screens */
+@media (max-width: 868px) {
+    /* Hide fixed side curtains to save screen real estate */
+    .curtain-left, .curtain-right {
+        display: none;
+    }
+    
+    .app-container {
+        padding: 0 20px;
+    }
+    
+    .hero-section {
+        padding: 50px 0 30px 0;
+    }
+}
+
+/* Adjust layout for mobile phones */
+@media (max-width: 480px) {
+    .search-container {
+        flex-direction: column;
+        padding: 15px;
+        gap: 12px;
+        border-radius: 12px;
+    }
+    
+    .search-icon {
+        display: none;
+    }
+    
+    .search-input {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .recommend-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 12px;
+    }
+    
+    .movies-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+    
+    .movie-card {
+        padding: 20px;
+        min-height: 140px;
+    }
+    
+    .movie-card-title {
+        font-size: 1.15rem;
+    }
+}
