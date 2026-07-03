@@ -15,35 +15,34 @@ vectors = pickle.load(open("vectors.pkl", "rb"))
 
 from difflib import get_close_matches
 
+from difflib import get_close_matches
+
 def recommend(movie):
     movie = movie.strip()
+    movie_lower = movie.lower()
 
-    # Check if movie exists
-    if movie not in movies['title'].values:
+    movie_titles_lower = movies['title'].str.lower()
 
-        suggestions = get_close_matches(
-            movie,
-            movies['title'].tolist(),
-            n=5,
-            cutoff=0.5
-        )
+    if movie_lower not in movie_titles_lower.values:
+        return ["Movie not found!"]
 
-        if suggestions:
-            return suggestions
-        else:
-            return ["Movie not found!"]
+    movie_index = movie_titles_lower[movie_titles_lower == movie_lower].index[0]
 
-    # Find movie index
-    movie_index = movies[movies['title'] == movie].index[0]
-
-    # Find nearest neighbours
-    distances, indices = model.kneighbors(
-        vectors[movie_index],
-        n_neighbors=6
-    )
+    distances, indices = model.kneighbors(vectors[movie_index], n_neighbors=6)
 
     recommendations = []
 
+    for i in indices.flatten()[1:]:
+        recommendations.append(movies.iloc[i].title)
+
+    return recommendations
+
+    # Get the correct movie index
+    movie_index = movie_titles_lower[movie_titles_lower == movie_lower].index[0]
+
+    distances, indices = model.kneighbors(vectors[movie_index], n_neighbors=6)
+
+    recommendations = []
     for i in indices.flatten()[1:]:
         recommendations.append(movies.iloc[i].title)
 
